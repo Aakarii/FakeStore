@@ -1,9 +1,37 @@
+let toutLesProduits = []
+
 fetch('https://fakestoreapi.com/products')
 .then(response => response.json())
 .then(data => {
 	console.log(data)
     affiche(data)
+    filtrerCategorie(data)
 })
+
+function filtrerCategorie () {
+    if (categorie === 'all') {
+        affiche(toutLesProduits)
+    }
+    else {
+        let resultat = toutLesProduits.filter(produit => produit.category === categorie)
+        affiche(resultat)
+    }
+
+}
+
+function trierPrixCroissant () {
+    
+}
+
+function trierPrixDecroissant () {
+    
+}
+
+function trierMeilleurNote () {
+    
+}
+
+
 
 
 // Role : affiche les produits dans le document, dans une section qui a l'id Produit

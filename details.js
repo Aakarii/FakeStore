@@ -1,7 +1,9 @@
-const params = new URLSearchParams(window.location.search)
-const id = params.get("id")
+// je recupere les parametres dans l'url
+let params = new URLSearchParams(window.location.search)
+// je tente de recuperer l'id 
+let id = params.get("id")
 
-fetch(`https://fakestoreapi.com{id}`)
+fetch(`https://fakestoreapi.com/products/${id}`)
 .then(rep => { return rep.json() })
 .then(data => {
     console.log(data)
@@ -18,7 +20,7 @@ function affiche(produit) {
             <h2>${produit.title}</h2>
             <h3>${produit.price}€</h3>
             <p>${produit.description}</p>
-            <a href="index.html" class="btn">Retour</a>
+            <a href="index.html" class="btn">Ajouter au panier</a>
         </div>
     </div>`
 

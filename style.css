@@ -102,7 +102,7 @@ body {
 }
 
 #detail-produit .card {
-    flex-direction: row; /* Image à gauche, texte à droite */
+    flex-direction: row; 
     max-width: 900px;
     gap: 40px;
     align-items: center;
