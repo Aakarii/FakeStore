@@ -20,9 +20,19 @@ function affiche(produit) {
             <h2>${produit.title}</h2>
             <h3>${produit.price}€</h3>
             <p>${produit.description}</p>
-            <a href="index.html" class="btn">Ajouter au panier</a>
+            <a href="" class="btn">Ajouter au panier</a>
         </div>
     </div>`
 
     section.innerHTML += template
 }
+
+
+
+
+
+
+
+
+
+

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
+
 <body>
 
     <header>
@@ -22,33 +24,32 @@
         <h1>Découvrir les produits →</h1>
     </main>
 
-    <div class="filtres">
-    <!-- Filtrer par catégorie -->
-    <select id="filtre-categorie">
-        <option value="all">Toutes les catégories</option>
-        <option value="men's clothing">Vêtements Homme</option>
-        <option value="women's clothing">Vêtements Femme</option>
-        <option value="jewelery">Bijoux</option>
-        <option value="electronics">Électronique</option>
-    </select>
+    <h2>Filtrer par prix</h2>
+    <div>
+        
+        <button class="btn" id="btnPrixCroissant">Prix croissant</button>
+        <button class="btn" id="btnPrixDecroissant">Prix décroissant</button>
+    </div>
+    <h2>Filtrer par catégorie</h2>
+    <div>
+        <button class="btn" id="btnHomme">Homme</button>
+        <button class="btn" id="btnFemme">Femme</button>
+        <button class="btn" id="btnBijoux">Bijoux</button>
+        <button class="btn" id="btnTech">Électronique</button>
+        <button class="btn" id="btnTout">Tout voir</button>
+    </div>
 
-    <!-- Trier par prix ou par note -->
-    <select id="tri-produits">
-        <option value="default">Trier par défaut</option>
-        <option value="prix-asc">Prix : croissant</option>
-        <option value="prix-desc">Prix : décroissant</option>
-        <option value="note-desc">Meilleures notes</option>
-    </select>
-</div>
+    <section id="Produit"></section>
 
-<section id="Produit"></section>
 
-    
+    <section id="Produit"></section>
+
+
 
 
     <section id="Produit">
 
-    <!--a
+        <!--a
     <div class="card">
         <img src="" alt="">
         <h2></h2>
@@ -61,4 +62,5 @@
     </section>
 
 </body>
+
 </html>

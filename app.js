@@ -1,35 +1,39 @@
-let toutLesProduits = []
 
 fetch('https://fakestoreapi.com/products')
-.then(response => response.json())
-.then(data => {
-	console.log(data)
-    affiche(data)
-    filtrerCategorie(data)
-})
+    .then(response => response.json())
+    .then(data => {
+        console.log(data)
+        affiche(data)
+        
+        // je vais chercher mon bouton prix croissant dans le document
+        let boutonPrixCroissant = document.getElementById("btnPrixCroissant")
+        // j'écoute le clic sur ce bouton
+        // je copie le tableau data pour ne pas modifier l'original et je trie du plus petit prix au plus grand
+        // j'affiche le nouveau tableau trié dans ma section
+        boutonPrixCroissant.addEventListener("click", () => {
+            let tabPrixCroissant = data.sort((a, b) => a.price - b.price)
+            affiche(tabPrixCroissant)
+        })
 
-function filtrerCategorie () {
-    if (categorie === 'all') {
-        affiche(toutLesProduits)
-    }
-    else {
-        let resultat = toutLesProduits.filter(produit => produit.category === categorie)
-        affiche(resultat)
-    }
+        // je vais chercher mon bouton prix décroissant dans le document
+        let boutonPrixDecroissant = document.getElementById("btnPrixDecroissant")
+        // j'écoute le clic sur ce bouton
+        // je copie le tableau data pour ne pas modifier l'original et je le trie du plus grand prix au plus petit
+        // j'affiche le nouveau tableau trié dans ma section
+        boutonPrixDecroissant.addEventListener("click", () => {
+            let tabPrixDecroissant = data.sort((a, b) => b.price - a.price)
+            affiche(tabPrixDecroissant)
+        })
 
-}
 
-function trierPrixCroissant () {
-    
-}
+        
 
-function trierPrixDecroissant () {
-    
-}
+        
 
-function trierMeilleurNote () {
-    
-}
+
+    })
+
+
 
 
 
@@ -58,10 +62,7 @@ function affiche(produits) {
         
     </div>`
 
-    
-
-
-    section.innerHTML += template
+        section.innerHTML += template
     })
 
 }
